@@ -1,10 +1,8 @@
-from docx import Document
+from docx import Document as WordDocument
+from langchain_core.documents import Document
 import os
-import pandas as pd
-
 
 CARPETA_WORD = "documentos/word"
-CARPETA_CSV = "documentos/csv"
 
 
 def leer_word():
@@ -14,7 +12,7 @@ def leer_word():
         if archivo.endswith(".docx"):
             ruta = os.path.join(CARPETA_WORD, archivo)
 
-            doc = Document(ruta)
+            doc = WordDocument(ruta)
 
             texto = ""
 
@@ -22,10 +20,10 @@ def leer_word():
                 texto += parrafo.text + "\n"
 
             documentos.append(
-                {
-                    "nombre": archivo,
-                    "contenido": texto
-                }
+                Document(
+                    page_content=texto,
+                    metadata={"source": archivo}
+                )
             )
 
     return documentos
@@ -39,5 +37,5 @@ if __name__ == "__main__":
 
     for doc in documentos:
         print("=" * 50)
-        print(doc["nombre"])
-        print(doc["contenido"][:300])
+        print(doc.metadata["source"])
+        print(doc.page_content[:300])
