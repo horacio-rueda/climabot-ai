@@ -4,11 +4,13 @@ Asistente inteligente para responder consultas sobre climatización utilizando P
 
 ## 📌 Descripción
 
-ClimaBot AI es un asistente desarrollado como parte del Challenge Alura Agente.
+ClimaBot AI es un asistente inteligente desarrollado con Python para responder consultas relacionadas con documentación de climatización.
 
-El proyecto utiliza documentación de una empresa como fuente de información para responder preguntas de los colaboradores, combinando búsqueda semántica y generación de respuestas mediante inteligencia artificial.
+El proyecto utiliza RAG (Retrieval-Augmented Generation), LangChain, Google Gemini y FAISS para buscar información relevante en documentos y generar respuestas utilizando inteligencia artificial.
 
-El objetivo es facilitar el acceso a información interna y reducir el tiempo necesario para encontrar respuestas en la documentación.
+Cuenta con una interfaz web desarrollada con Streamlit y una versión de consola, permite mantener un historial de conversación y muestra las fuentes utilizadas para generar cada respuesta.
+
+El proyecto fue desarrollado como parte del Challenge Alura Agente.
 
 ## 🧠 ¿Cómo funciona?
 
@@ -33,22 +35,23 @@ Respuesta al usuario
 ## 🛠️ Tecnologías utilizadas
 
 - Python
+- Streamlit
 - LangChain
 - Google Gemini
 - FAISS
 - RAG (Retrieval-Augmented Generation)
 - Git
 - GitHub
-
 ## 📂 Estructura del proyecto
+
 
 ```text
 climabot-ai/
 │
 ├── documentos/        # Documentación utilizada como fuente de información
 ├── src/               # Código fuente del proyecto
+├── app.py             # Interfaz web desarrollada con Streamlit
+├── main.py            # Versión de consola del chatbot
 ├── .gitignore
-├── aplicación.py      # Aplicación principal
-├── main.py            # Ejecución y pruebas del proyecto
 ├── requirements.txt   # Dependencias de Python
 └── README.md
